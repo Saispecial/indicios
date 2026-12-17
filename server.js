@@ -1,9 +1,11 @@
+import settings from './vercel.json' with {type:'json'}
 import {createServer} from 'node:http'
 import {readFile} from 'node:fs/promises'
 import check from './api/check.js'
 const types={html:'text/html',js:'text/javascript',css:'text/css',svg:'image/svg+xml'}
 createServer(async(req,res)=>{
- res.setHeader('Content-Security-Policy',"default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'")
+ for(const {key,value} of settings.headers[0].headers)res.setHeader(key,value)
+ if(!['GET','HEAD'].includes(req.method)){res.statusCode=405;res.setHeader('Allow','GET, HEAD');return res.end()}
  if(req.url==='/api/check')return check(req,res)
  const file=req.url==='/'?'index.html':req.url.slice(1)
  try{

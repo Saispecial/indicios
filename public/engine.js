@@ -74,7 +74,8 @@ export function assess(c){
  lead:child?'Revisar el aviso familiar con una persona especialista en protección infantil.|Review family notices with a safeguarding specialist.':job?'Contrastar el aviso y los criterios publicados con el motivo del rechazo.|Compare the notice and published criteria with the reason given.':'Contrastar la ficha técnica y el aviso de la sesión. Revisar el plazo de conservación.|Compare device and session notices. Review retention terms.'}
 }
 export function valid(c){
- if(!c||!Object.hasOwn(cases,c.kind)||!c.answers||Array.isArray(c.answers)||typeof c.answers!=='object')return false
+ if(!c||typeof c.kind!=='string'||['review','share','group','detail','fixed','seed'].some(k=>Object.hasOwn(c,k)&&typeof c[k]!=='boolean')||!Object.hasOwn(cases,c.kind)||!c.answers||Array.isArray(c.answers)||typeof c.answers!=='object')return false
+ if(Object.getPrototypeOf(c.answers)!==Object.prototype)return false
  const answers={}
  for(const [id,n] of Object.entries(c.answers)){
   if(assess({...c,answers}).next!==id||!Number.isInteger(n)||!questions[id].options[n])return false

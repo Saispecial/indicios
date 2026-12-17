@@ -1,17 +1,23 @@
-// One browser, one fictional workspace. No incident data is sent to the host.
-const opened=new Promise((resolve,reject)=>{
- const req=indexedDB.open('indicios-v1',1)
- req.onupgradeneeded=()=>req.result.createObjectStore('reports',{keyPath:'id'})
- req.onsuccess=()=>resolve(req.result)
- req.onerror=()=>reject(req.error)
-})
+import {valid} from './engine.js'
+
+// No browser database, network or cross-tab state. Never revive v1 records.
+const reports = new Map()
 export async function db(action,value){
- const base=await opened
- return new Promise((resolve,reject)=>{
-  const tx=base.transaction('reports',action==='getAll'?'readonly':'readwrite')
-  const store=tx.objectStore('reports')
-  const req=value===undefined?store[action]():store[action](value)
-  tx.oncomplete=()=>resolve(req.result)
-  tx.onabort=()=>reject(tx.error)
- })
+ switch(action){
+  case 'getAll': return structuredClone([...reports.values()])
+  case 'get': return structuredClone(reports.get(value))
+  case 'delete': return reports.delete(value)
+  case 'clear': return reports.clear()
+  case 'put': {
+   const r=value
+   if(!valid(r)||typeof r.id!=='string'||!(/^(?:sample-[0-2]|[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12})$/.test(r.id))
+    || !Number.isSafeInteger(r.time)||!['pending','approve','hold'].includes(r.decision)
+    || ((r.share||r.group)&&(!r.review||r.kind==='school'))
+    || (r.decision!=='pending'&&!r.review)
+    || Object.keys(r).some(k=>!['id','kind','answers','fixed','detail','time','review','share','group','decision','seed'].includes(k)))throw Error('Invalid demonstration record')
+   reports.set(r.id,structuredClone(r))
+   return r.id
+  }
+  default: throw Error('Unknown operation')
+ }
 }

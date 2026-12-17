@@ -11,13 +11,13 @@
 | Recognize AI and neurotechnology involvement | Three fictional entry points, neutral prompts | Test phrasing with Chilean participants |
 | Evidence relevance | Branch on specification, notice and administrative explanations | Validate relevance and feasibility with advocates |
 | Attribution | Separate observations, explanations, capability and reported use | Independent rubric and evidence provenance |
-| Secure documentation | Minimal categories, optional detail, skip and stop | Threat model, protected submission and independent assessment |
+| Secure documentation | Tab-only records, expiry, minimal categories, optional detail, skip and stop | Threat model, protected submission and independent assessment |
 | Advocate analysis | Same-browser approval, hold and suggested follow-up | Authenticated roles and case assignment |
 | Monitoring and accountability | Opted-in, reviewed topic counts, synthetic report | Investigate patterns with human oversight |
 | Repository interoperability | Versioned summary in CSV and JSON | Validate mappings and agreements with willing repositories |
 | Vulnerable populations | Guardian simulation and blocked export | Specialist safeguarding and representative review |
 | Spanish and regional expansion | English and Spanish, Chile scope | Local language and accessibility tests, regional configurations |
-| Community governance | Contribution path and consent controls | Give participants decision rights over questions and reuse |
+| Community governance | Local simulation of revision and veto, consent controls | Give participants decision rights over questions and reuse |
 
 ## Data exchange
 
@@ -39,3 +39,17 @@ Assign consenting adults equivalent fictional cases in randomized, counterbalanc
 4. Publish reproducible methods, synthetic tests, findings and operating guidance. Transfer maintenance if agreed. Pilot only after safety, legal and community approval.
 
 Collective reporting, advocate collaboration and voluntary campaigns require separate invitations, consent, exit paths and local governance. Investigate confidential corroboration only if justified. The present release is for reporting research and demonstration, not community organizing.
+
+## What the comparison can establish
+
+Run node research.js compare. On ten authored cases the adaptive arm matched 10 reference outcomes with 37 prompts and four individual details. The full fixed arm matched 10 with 45 and four. The short arm matched six with 31 and zero. These totals include uncertain outcomes. The adaptive rules reduced prompt count against the full arm by eight. They did not reduce individual disclosures against that arm. Prompt count measures neither distress nor comprehension. The same design team supplied the rules and expected outcomes.
+
+## Decisions for a Chile pilot
+
+Start with adult students and advocates reviewing a fictional university wearable policy. Retain hiring as a transfer test and the school scenario only as a safeguard check. Ask the group to reject unsafe prompts, revise Spanish wording and decide which outputs may leave the workflow. Record each proposed change, the decision, reasons, who can reopen it and the version retested. A local veto exercise has no standing as community consent.
+
+Before recruitment, freeze unseen cases and have two independent reviewers label observable facts, plausible alternatives, optional disclosures and the safest follow-up. Resolve disputed labels or mark them indeterminate. Include contradictory notices, refusals, missing documents and examples where no AI was involved. Compare equivalent scenarios in randomized order with separate blinded review. Report raw denominators by arm, missingness, disagreement and intervals. Count a false attribution even when the participant finishes faster. Pause on any unauthorized release or safeguarding failure. Revise if fewer questions cost relevant facts or shift burden to reviewers.
+
+Keep three sources separate in storage, analysis and publication. Synthetic fixtures test reproducibility. Consented workshop observations test usability. An optional restricted adult pilot tests feasibility only after the release checks in SECURITY.md. Compare results side by side by source and scenario. Community-approved fictional derivatives can become new regression cases after disclosure review. Never pool synthetic counts with people, import testimony into the demo, publish raw accounts or infer regional prevalence.
+
+For exchange, ask a willing recipient to review a field map. Test unknown attribution, duplicate submissions, consent withdrawal and rejected fields in a sandbox. Record accepted, withheld and missing fields separately. A missing mandatory field stops transfer. If no recipient agrees, publish a local conformance test and document unresolved requirements. Assess regional visibility only with permission and a dated comparison set.
