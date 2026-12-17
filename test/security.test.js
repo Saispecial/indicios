@@ -23,11 +23,12 @@ test('Isolated copies, withdrawal and session reset',async()=>{
  await db('clear')
  assert.deepEqual(await db('getAll'),[])
 })
-test('Check endpoint is read only and accepts no parameters or bodies',()=>{
- for(const [method,url,headers,expected] of [['POST','/',{},405],['GET','/?q=test',{},400],['GET','/',{'content-length':'12'},400],['GET','/',{},200]]){
+test('Check endpoint is read only and ignores all request data',async()=>{
+ for(const [method,url,headers,expected] of [['POST','/',{},405],['GET','/?q=PRIVATE_INPUT',{},200],['GET','/',{'content-length':'12'},200],['GET','/',{'transfer-encoding':'chunked'},200],['GET','/',{},200]]){
   const res={statusCode:200,setHeader(){},end(body){this.body=body}}
-  handler({method,url,headers},res)
+  await handler({method,url,headers},res)
   assert.equal(res.statusCode,expected)
+  assert.ok(!res.body.includes('PRIVATE_INPUT'))
   if(expected!==200)assert.equal(res.body,'{}')
  }
 })
